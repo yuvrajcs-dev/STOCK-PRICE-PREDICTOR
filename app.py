@@ -1,53 +1,32 @@
+
 import streamlit as st
-import yfinance as yf
 import pandas as pd
 import numpy as np
-from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+import yfinance as yf
 import matplotlib.pyplot as plt
-from datetime import datetime, timedelta
+from datetime import datetime
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+import sys
+import os
 
-# Set page config
-st.set_page_config(page_title="Stock Price Predictor", layout="wide")
-
-# Company name to ticker mapping
+# Company to ticker mapping
 COMPANY_TICKER_MAP = {
     "Apple": "AAPL",
     "Microsoft": "MSFT",
     "Google": "GOOGL",
-    "Alphabet": "GOOGL",
     "Amazon": "AMZN",
     "Tesla": "TSLA",
     "Meta": "META",
-    "Facebook": "META",
     "Nvidia": "NVDA",
-    "Intel": "INTC",
-    "AMD": "AMD",
-    "JP Morgan": "JPM",
-    "Bank of America": "BAC",
-    "Walmart": "WMT",
-    "Procter & Gamble": "PG",
-    "Johnson & Johnson": "JNJ",
-    "Coca Cola": "KO",
-    "PepsiCo": "PEP",
-    "Disney": "DIS",
     "Netflix": "NFLX",
-    "IBM": "IBM",
-    "Cisco": "CSCO",
-    "Oracle": "ORCL",
     "Adobe": "ADBE",
-    "Salesforce": "CRM",
-    "Zoom": "ZM",
-    "Airbnb": "ABNB",
-    "Uber": "UBER",
-    "PayPal": "PYPL",
-    "Square": "SQ",
-    "Shopify": "SHOP",
-    "Twitter": "X",
-    "LinkedIn": "MSFT",
+    "Intel": "INTC",
     "Spotify": "SPOT",
-    "Snapchat": "SNAP",
+    "Airbnb": "ABNB",
+    "Zoom": "ZM",
+    "Salesforce": "CRM",
     "Pinterest": "PINS",
     "Stripe": "STRIPE",
     "Figma": "FIGMA",
